@@ -1,0 +1,10 @@
+Doctors appointment booking
+
+admin-> 
+ -> add/modify Doctors
+ -> add/modify Schedules
+
+user-> 
+after login
+       -> Schedule booking
+       -> Schedule manage

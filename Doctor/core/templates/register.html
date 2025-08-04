@@ -1,0 +1,379 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Register - Medilab</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="{% static "assets/img/favicon.png" %}" rel="icon">
+  <link href="{% static "assets/img/apple-touch-icon.png" %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static "assets/vendor/bootstrap/css/bootstrap.min.css" %}" rel="stylesheet">
+  <link href="{% static "assets/vendor/bootstrap-icons/bootstrap-icons.css" %}" rel="stylesheet">
+  <link href="{% static "assets/vendor/aos/aos.css" %}" rel="stylesheet">
+  <link href="{% static "assets/vendor/fontawesome-free/css/all.min.css" %}" rel="stylesheet">
+  <link href="{% static "assets/vendor/glightbox/css/glightbox.min.css" %}" rel="stylesheet">
+  <link href="{% static "assets/vendor/swiper/swiper-bundle.min.css" %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static "assets/css/main.css" %}" rel="stylesheet">
+  
+  <style>
+    .register-section {
+      padding: 100px 0;
+      background: url("{% static 'assets/img/hero-bg.jpg' %}") center center;
+      background-size: cover;
+      position: relative;
+    }
+    
+    .register-section::before {
+      content: "";
+      background: rgba(255, 255, 255, 0.9);
+      position: absolute;
+      inset: 0;
+    }
+    
+    .register-card {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+    
+    .register-img {
+      background: url("{% static 'assets/img/register-bg.jpg' %}") center center;
+      background-size: cover;
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      color: white;
+      position: relative;
+    }
+    
+    .register-img::before {
+      content: "";
+      background: rgba(25, 119, 204, 0.8);
+      position: absolute;
+      inset: 0;
+    }
+    
+    .register-img-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    
+    .register-img-content h3 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .register-img-content p {
+      margin-bottom: 30px;
+    }
+    
+    .register-form {
+      padding: 40px;
+      background: white;
+    }
+    
+    .form-control {
+      height: 48px;
+      border-radius: 5px;
+      border: 1px solid #e1e5ee;
+    }
+    
+    .form-control:focus {
+      box-shadow: none;
+      border-color: #1977cc;
+    }
+    
+    .btn-register {
+      background: #1977cc;
+      border: none;
+      padding: 12px 30px;
+      font-weight: 600;
+      width: 100%;
+    }
+    
+    .btn-register:hover {
+      background: #166ab5;
+    }
+    
+    .divider {
+      position: relative;
+      text-align: center;
+      margin: 20px 0;
+    }
+    
+    .divider::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #e1e5ee;
+      z-index: 1;
+    }
+    
+    .divider span {
+      background: white;
+      position: relative;
+      z-index: 2;
+      padding: 0 15px;
+      color: #6c757d;
+    }
+    
+    .password-strength {
+      height: 5px;
+      background: #f0f0f0;
+      margin-top: 5px;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    
+    .password-strength-bar {
+      height: 100%;
+      width: 0;
+      background: #dc3545;
+      transition: width 0.3s ease;
+    }
+    
+    .password-requirements {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header sticky-top">
+    <div class="branding d-flex align-items-center">
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="index.html" class="logo d-flex align-items-center me-auto">
+          <h1 class="sitename">Medilab</h1>
+        </a>
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="{% url 'homepage' %}">Home</a></li>
+            <li><a href="#doctors">Doctors</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+        <a class="cta-btn d-none d-sm-block" href="{% url 'login' %}">Login Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Register Section -->
+    <section id="register" class="register-section section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="register-card d-flex flex-md-row flex-column" data-aos="fade-up">
+              <!-- Image Section -->
+              <div class="col-md-5 register-img d-none d-md-flex">
+                <div class="register-img-content">
+                  <h3>Join Our Medical Community</h3>
+                  <p>Access premium healthcare services and manage your medical records in one place.</p>
+                  <img src="{% static 'assets/img/register-illustration.png' %}" alt="Medical Illustration" class="img-fluid" style="max-height: 200px;">
+                </div>
+              </div>
+              
+              <!-- Form Section -->
+              <div class="col-md-7 register-form">
+                <div class="text-center mb-4">
+                  <h2>Create Your Account</h2>
+                  <p class="text-muted">Fill in your details to get started</p>
+                </div>
+                
+                {% if messages %}
+                <div class="mb-4">
+                  {% for message in messages %}
+                  <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+                  {% endfor %}
+                </div>
+                {% endif %}
+                
+                <form method="POST">
+                  {% csrf_token %}
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="first_name" class="form-label">First Name</label>
+                      <input type="text" class="form-control" name="first_name" id="first_name" placeholder="Enter first name" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="last_name" class="form-label">Last Name</label>
+                      <input type="text" class="form-control" name="last_name" id="last_name" placeholder="Enter last name" required>
+                    </div>
+                  </div>
+                  
+                  <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" name="email" id="email" placeholder="Enter your email" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="username" class="form-label">Username</label>
+                      <input type="text" class="form-control" name="username" id="username" placeholder="Enter username" required>
+                    </div>
+                  <div class="mb-3">
+                    <label for="password1" class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password1" id="password1" placeholder="Create a password" required>
+                    <div class="password-strength">
+                      <div class="password-strength-bar" id="password-strength-bar"></div>
+                    </div>
+                    <div class="password-requirements">
+                      <small>Password must contain at least 8 characters, including uppercase, lowercase, and numbers.</small>
+                    </div>
+                  </div>
+                  
+                  <div class="mb-3">
+                    <label for="password2" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" name="password2" id="password2" placeholder="Re-enter your password" required>
+                  </div>
+                  
+                  <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="terms" required>
+                    <label class="form-check-label" for="terms">I agree to the <a href="#" class="text-primary">Terms & Conditions</a> and <a href="#" class="text-primary">Privacy Policy</a></label>
+                  </div>
+                  
+                  <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary btn-register">Create Account</button>
+                  </div>
+                </form>
+                
+                <div class="divider">
+                  <span>OR</span>
+                </div>
+                
+                <div class="text-center">
+                  <p class="mb-3">Already have an account? <a href="{% url 'login' %}" class="text-primary">Sign in here</a></p>
+                  
+                  <div class="social-login">
+                    <a href="#" class="btn btn-outline-primary me-2"><i class="bi bi-google"></i> Google</a>
+                    <a href="#" class="btn btn-outline-primary me-2"><i class="bi bi-facebook"></i> Facebook</a>
+                    <a href="#" class="btn btn-outline-primary"><i class="bi bi-apple"></i> Apple</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Register Section -->
+  </main>
+
+  <footer id="footer" class="footer light-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Medilab</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>A108 Adam Street</p>
+            <p>New York, NY 535022</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
+            <p><strong>Email:</strong> <span>info@example.com</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">Product Management</a></li>
+            <li><a href="#">Marketing</a></li>
+            <li><a href="#">Graphic Design</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Quick Access</h4>
+          <ul>
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+            <li><a href="#">Appointment</a></li>
+            <li><a href="#">Doctors</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Newsletter</h4>
+          <p>Subscribe to our newsletter for updates</p>
+          <form class="mt-3">
+            <div class="input-group mb-3">
+              <input type="email" class="form-control" placeholder="Your Email">
+              <button class="btn btn-primary" type="button">Go</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Medilab</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a href="https://themewagon.com">ThemeWagon</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static "assets/vendor/bootstrap/js/bootstrap.bundle.min.js" %}"></script>
+  <script src="{% static "assets/vendor/php-email-form/validate.js" %}"></script>
+  <script src="{% static "assets/vendor/aos/aos.js" %}"></script>
+  <script src="{% static "assets/vendor/glightbox/js/glightbox.min.js" %}"></script>
+  <script src="{% static "assets/vendor/purecounter/purecounter_vanilla.js" %}"></script>
+  <script src="{% static "assets/vendor/swiper/swiper-bundle.min.js" %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static "assets/js/main.js" %}"></script>
+
+</body>
+</html>

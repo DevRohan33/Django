@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Project Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #f8f9fc;
+            --accent-color: #2e59d9;
+            --text-color: #2b2c31;
+        }
+        
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            color: white !important;
+            font-size: 1.5rem;
+        }
+        
+        .dashboard-header {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .app-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1.5rem 0 rgba(58, 59, 69, 0.2);
+        }
+        
+        .app-card .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .app-card .card-title {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .app-card .btn {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        
+        .app-card .btn:hover {
+            background-color: var(--accent-color);
+        }
+        
+        footer {
+            background-color: white;
+            box-shadow: 0 -0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-columns-gap me-2"></i>
+                Django Dashboard
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Profile</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1 class="h3 mb-2 text-gray-800">Welcome back, Admin!</h1>
+            <p class="mb-4">Here's an overview of all applications. Click on any app to manage its content.</p>
+        </div>
+        
+        <!-- App Cards -->
+        <h4 class="h4 mb-3 text-gray-800">All Applications</h4>
+        <div class="card-container">
+            <div class="card app-card">
+                <div class="card-body text-center py-4">
+                    <div class="card-icon">
+                        <i class="bi bi-database"></i>
+                    </div>
+                    <h5 class="card-title">CRUD</h5>
+                    <p class="card-text mb-4">Manage records with full create, read, update, and delete functionality.</p>
+                    <a href="{% url 'records' %}" class="btn btn-primary">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Open App
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Blog App Card (Example) -->
+            <div class="card app-card">
+                <div class="card-body text-center py-4">
+                    <div class="card-icon">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <h5 class="card-title">Blog Manager</h5>
+                    <p class="card-text mb-4">Create and manage blog posts, categories, and comments.</p>
+                    <a href="{% url 'blog_list' %}" class="btn btn-primary">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Open App
+                    </a>
+                </div>
+            </div>
+            
+            <!-- E-commerce Card (Example) -->
+            <div class="card app-card">
+                <div class="card-body text-center py-4">
+                    <div class="card-icon">
+                        <i class="bi bi-cart"></i>
+                    </div>
+                    <h5 class="card-title">E-commerce</h5>
+                    <p class="card-text mb-4">Manage products, orders, and customer information.</p>
+                    <a href="#" class="btn btn-primary disabled">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Coming Soon
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p class="mb-0">&copy; 2025 Django Dashboard. All rights reserved.</p>
+                    <p class="mb-0">Designed and developed by <strong>Rohan Parveag</strong></p>
+                    <div class="mt-2">
+                        <a href="#" class="text-decoration-none me-3"><i class="bi bi-github"></i></a>
+                        <a href="#" class="text-decoration-none me-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-decoration-none"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
